@@ -1,0 +1,79 @@
+---
+title: "Example Blog Post Title"
+description: "A brief description of what this post is about. Keep it under 160 characters for SEO."
+date: "2026-11-18"
+author: "Author Name"
+tags: ["AI", "Automation", "Tutorial"]
+draft: true
+cover: "/images/blog/example-cover.jpg"
+---
+
+# Main Heading (H1 is auto-generated from title)
+
+This is a paragraph with some **bold text** and *italic text*. You can also add [links](https://example.com).
+
+## Section Heading (H2)
+
+Here's a list of items:
+
+- First item
+- Second item with `inline code`
+- Third item
+
+### Subsection (H3)
+
+Ordered lists work too:
+
+1. First step
+2. Second step
+3. Third step
+
+#### Smaller heading (H4)
+
+> This is a blockquote. Use it for quotes or important callouts.
+
+## Code Examples
+
+Inline code: `const greeting = "Hello, World!"`
+
+Code blocks with syntax highlighting:
+
+```javascript
+function greet(name) {
+  return `Hello, ${name}!`
+}
+
+console.log(greet("World"))
+```
+
+```typescript
+interface User {
+  name: string
+  email: string
+}
+
+const user: User = {
+  name: "John Doe",
+  email: "john@example.com"
+}
+```
+
+## Images
+
+Images are automatically responsive:
+
+![Alt text for the image](/images/blog/example.jpg)
+
+## Tables
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| AI Agents | Automated workflows | Live |
+| Automation | Custom integrations | Live |
+| Web Apps | Custom development | Live |
+
+---
+
+## Conclusion
+
+A horizontal rule separates sections. This is the end of the example post.

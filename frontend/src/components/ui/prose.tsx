@@ -1,0 +1,14 @@
+import { cn } from '@/lib/utils'
+
+interface ProseProps {
+  children: React.ReactNode
+  className?: string
+}
+
+export function Prose({ children, className }: ProseProps) {
+  return (
+    <div className={cn('max-w-[720px] mx-auto', className)}>
+      {children}
+    </div>
+  )
+}
