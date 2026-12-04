@@ -1,112 +1,181 @@
-# Code Voyagers — IT Company Website
+# Code Voyagers — Website
 
-Full-stack website for Code Voyagers, an IT consulting and digital services company based in Pakistan.
+**AI agents and automation studio** based in Lahore, Pakistan, working with clients worldwide.
 
-## Tech Stack
+---
 
-| Layer    | Technology |
-|----------|------------|
-| Frontend | React 19, Vite, Tailwind CSS v4, Framer Motion, Recharts, Radix UI |
-| Backend  | Express 5, Mongoose 9, Nodemailer, Helmet, Compression |
-| Database | MongoDB 6+ |
+## 📚 Documentation
 
-## Prerequisites
+**For AI agents and developers working on this project:**
 
+- **[AI_CONTEXT.md](./AI_CONTEXT.md)** — Start here (session management, constitution, boot/close-out procedures)
+- **[CLAUDE.md](./CLAUDE.md)** — Project brief (identity, design system, tech stack, build rules)
+- **[PROJECT_ROADMAP.md](./PROJECT_ROADMAP.md)** — 10-phase build progress tracker
+- **[SYSTEM_LEDGER.md](./SYSTEM_LEDGER.md)** — Current state, file ledger, next actions
+
+**Read AI_CONTEXT.md before beginning any work.**
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
 - Node.js 18+
 - MongoDB 6+ (local or Atlas)
 - npm 9+
 
-## Setup
-
+### Backend
 ```bash
-# Clone the repository
-git clone https://github.com/ammarzia124/Code-Voyagers-Website.git
-cd Code-Voyagers-Website
-
-# Install dependencies
-cd frontend && npm install
-cd ../backend && npm install
-
-# Configure environment
-cp backend/.env.example backend/.env
-# Edit backend/.env with your MongoDB URI and mailer credentials
-
-# Seed the service catalog
-cd backend && npm run seed
-
-# Start development servers
-# Terminal 1 — Backend
-cd backend && npm run dev
-
-# Terminal 2 — Frontend
-cd frontend && npm run dev
+cd backend
+npm install
+cp .env.example .env  # Edit with your MongoDB URI and email credentials
+npm run dev           # Starts on http://localhost:5000
 ```
 
-Frontend runs at `http://localhost:5173`. Backend runs at `http://localhost:5000`.
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev           # Starts on http://localhost:3000
+```
 
-## Commands
+**Frontend:** http://localhost:3000  
+**Backend API:** http://localhost:5000
 
-| Command | Location | Description |
-|---------|----------|-------------|
-| `npm run dev` | `frontend/` | Start Vite dev server |
-| `npm run build` | `frontend/` | Production build |
-| `npm run dev` | `backend/` | Start Express with `--watch` |
-| `npm start` | `backend/` | Start Express in production |
-| `npm run seed` | `backend/` | Seed the services collection |
+---
 
-## Project Structure
+## 🛠️ Tech Stack
+
+### Frontend
+- **Framework:** Next.js 15+ (App Router, Server Components)
+- **Language:** TypeScript 5 (strict mode)
+- **Styling:** Tailwind CSS 4 (Turbopack)
+- **Fonts:** Plus Jakarta Sans (self-hosted)
+- **Icons:** lucide-react
+- **Animation:** motion (Framer Motion, minimal)
+
+### Backend
+- **Framework:** Express 5
+- **Database:** MongoDB 6+ (Mongoose 9)
+- **Email:** Nodemailer
+- **Security:** Helmet, CORS, rate limiting
+
+### Deployment
+- **Frontend:** Vercel
+- **Backend:** TBD (Render, Railway, or DigitalOcean)
+- **Database:** MongoDB Atlas
+
+See [CLAUDE.md](./CLAUDE.md) section 5 for complete tech documentation.
+
+---
+
+## 📋 Common Commands
+
+### Frontend Commands
+```bash
+cd frontend
+
+npm run dev        # Start development server (port 3000)
+npm run build      # Production build
+npm run start      # Start production server
+npm run lint       # Run ESLint
+npm run typecheck  # TypeScript type checking
+```
+
+### Backend Commands
+```bash
+cd backend
+
+npm run dev        # Start development server (port 5000)
+npm start          # Start production server
+```
+
+### Quality Gates (Run Before Commit)
+```bash
+cd frontend
+npm run lint       # Must pass with 0 errors
+npm run typecheck  # Must pass with 0 errors
+npm run build      # Must complete successfully
+```
+
+---
+
+## 🏗️ Project Structure
 
 ```
 Code Voyagers Website/
-├── frontend/
+├── AI_CONTEXT.md           # AI agent constitution
+├── PROJECT_ROADMAP.md      # Build progress tracker
+├── SYSTEM_LEDGER.md        # Living state memory
+├── CLAUDE.md               # Project brief
+├── frontend/               # Next.js application
 │   ├── src/
-│   │   ├── assets/          # Static assets (logo, images)
-│   │   ├── components/
-│   │   │   ├── layout/      # Navbar, Footer, PageHero
-│   │   │   ├── sections/    # Homepage sections (Hero, Services, Process, etc.)
-│   │   │   └── ui/          # Shared UI primitives (Button, Input, Tabs, etc.)
-│   │   ├── config/          # Constants (SITE_CONFIG, SERVICES, TESTIMONIALS)
-│   │   ├── context/         # ThemeContext, ToastContext
-│   │   ├── data/            # Static data (blogPosts)
-│   │   ├── hooks/           # useInView, useReducedMotion, useCountUp
-│   │   ├── pages/           # Route pages (Home, About, Services, Contact, Blog)
-│   │   ├── styles/          # Tailwind v4 globals.css with @theme tokens
-│   │   └── utils/           # cn(), seo.js
-│   └── vite.config.js
-├── backend/
+│   │   ├── app/           # Next.js App Router pages
+│   │   ├── components/    # React components
+│   │   ├── content/       # Type-safe content files
+│   │   ├── lib/           # Utilities
+│   │   └── types/         # TypeScript types
+│   └── public/            # Static assets
+├── backend/               # Express API server
 │   ├── src/
-│   │   ├── config/          # env.js, cors.js, db.js
-│   │   ├── controllers/     # contact.controller.js, newsletter.controller.js
-│   │   ├── middleware/       # errorHandler.js, rateLimiter.js
-│   │   ├── routes/          # contact.routes.js, newsletter.routes.js, service.routes.js
-│   │   └── services/        # mailer.service.js
+│   │   ├── controllers/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   └── services/
 │   └── server.js
-└── database/
-    ├── models/              # ContactInquiry, NewsletterSubscriber, Service
-    └── seeds/               # seedServices.js
+└── database/             # MongoDB models
+    ├── models/
+    └── seeds/
 ```
 
-## Environment Variables
+See [CLAUDE.md](./CLAUDE.md) section 6 for detailed folder structure.
 
-### Backend (`backend/.env`)
+---
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `PORT` | Yes | `5000` | Server port |
-| `NODE_ENV` | Yes | `development` | `development` or `production` |
-| `MONGODB_URI` | Yes | — | MongoDB connection string |
-| `CORS_ORIGIN` | Yes | `http://localhost:5173` | Allowed origin for CORS |
-| `MAILER_HOST` | Yes | — | SMTP host |
-| `MAILER_PORT` | No | `587` | SMTP port |
-| `MAILER_USER` | Yes | — | SMTP username / email |
-| `MAILER_PASS` | Yes | — | SMTP password |
+## 🎯 Build Phases
 
-### Frontend (`frontend/.env`)
+This project follows a **10-phase build sequence**:
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `VITE_API_BASE_URL` | No | `/api` | Backend API base URL |
+1. ✅ Project Setup (Types, content files, helpers)
+2. ⏳ Design System (Tailwind, UI components)
+3. ⏳ Layout (Header, Footer, navigation)
+4. ⏳ Homepage Part 1 (Hero, Problem, Services)
+5. ⏳ Homepage Part 2 (Process, Work, Testimonials)
+6. ⏳ Homepage Part 3 (Pricing, FAQ, CTA)
+7. ⏳ Inner Pages (Service detail, Contact, About)
+8. ⏳ Blog & SEO (Metadata, sitemap)
+9. ⏳ Polish (Animations, performance, accessibility)
+10. ⏳ Security (Headers, form hardening, pre-launch audit)
 
-## License
+See [PROJECT_ROADMAP.md](./PROJECT_ROADMAP.md) for detailed progress tracking.
 
-ISC
+---
+
+## ✅ The Honesty Rules
+
+**Most Important:** This project follows strict authenticity rules.
+
+- ❌ **Never** invent fake clients, testimonials, or statistics
+- ✅ **Always** use `[[ADD: description]]` for unknown facts
+- ✅ **Always** hide sections when data is empty (`if (data.length === 0) return null`)
+- ✅ **Always** mark demos with `isInternalBuild: true` flag
+
+See [CLAUDE.md](./CLAUDE.md) section 3 for complete honesty rules.
+
+---
+
+## 🔗 Links
+
+- **Website:** [codevoyagers.com](https://codevoyagers.com) (coming soon)
+- **Location:** Lahore, Pakistan
+- **Services:** AI Agents, Workflow Automation, AI Web Apps, AI Audit
+
+---
+
+## 📝 License
+
+All rights reserved — Code Voyagers © 2026
+
+---
+
+**For detailed implementation guidance, architecture decisions, and AI agent instructions, see [CLAUDE.md](./CLAUDE.md).**

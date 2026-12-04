@@ -1,0 +1,193 @@
+# Universal AI Agent Rules — Code Voyagers Website
+# Compatible with: Cursor, Windsurf, Claude Code, Aider, Roo Code, and other AI coding agents
+
+## 🔴 CRITICAL: Read Before Any Work
+
+**MANDATORY BOOT SEQUENCE:**
+1. Read AI_CONTEXT.md (session management constitution)
+2. Read PROJECT_ROADMAP.md (current phase, blockers, exit criteria)
+3. Read SYSTEM_LEDGER.md (current state, file ledger, next actions)
+4. Read CLAUDE.md (detailed project brief and specifications)
+
+**DO NOT proceed without reading these files in order.**
+
+---
+
+## Core Rules (Enforced)
+
+### 1. Authenticity (Zero Hallucinations)
+- ✅ All technical facts, citations, statistics, and API contracts MUST be verifiable
+- ❌ NEVER invent fake clients, testimonials, logos, or statistics
+- ❌ NEVER fabricate library methods, API endpoints, or technical specifications
+- ✅ Use `[[ADD: description]]` format for unknown facts
+- ✅ Mark demos with `isInternalBuild: true` flag
+
+**Violations compromise project credibility and WILL be rejected.**
+
+### 2. Mandatory Planning Governance
+- 🛑 **NEVER make direct file edits, write code, or execute structural changes without:**
+  1. Presenting a complete, detailed implementation plan
+  2. Receiving EXPLICIT user approval ("approved", "go ahead", "proceed")
+- ✅ Read-only operations allowed: Read, Grep, Glob, research
+- ✅ Documentation updates allowed: SYSTEM_LEDGER.md, PROJECT_ROADMAP.md
+
+**Exception:** When user explicitly says "no plan needed" or "just do it" for trivial changes.
+
+### 3. Session Continuity
+- ✅ **Start of session:** Run Full Boot Sequence (read all 4 docs)
+- ✅ **End of session:** Update SYSTEM_LEDGER.md and PROJECT_ROADMAP.md
+- ✅ **Before commit:** Run quality gates (lint, typecheck, build)
+
+**See AI_CONTEXT.md for detailed boot/close-out procedures.**
+
+### 4. Scope Control
+- ✅ Work STRICTLY within the current ACTIVE phase declared in PROJECT_ROADMAP.md
+- ❌ NEVER build features outside the current phase without user approval
+- ❌ NEVER add dependencies not listed in CLAUDE.md section 5
+- ✅ When scope is unclear, ask before proceeding
+
+---
+
+## Quality Standards
+
+### TypeScript
+- Strict mode enabled (always)
+- Zero errors before commit
+- No `// @ts-ignore` shortcuts
+
+### Design System
+- Use design tokens from `src/app/globals.css`
+- No magic colors or hardcoded values
+- Follow CLAUDE.md section 4 specifications
+
+### Components
+- Server Components by default
+- Client Components only when needed (`'use client'`)
+- One component per file
+- Use `cn()` helper for conditional classes
+
+### Git
+- Never commit secrets or API keys
+- Never use `--no-verify` or `--no-gpg-sign`
+- Never force-push to main/master
+- Run quality gates before every commit
+
+---
+
+## File Structure
+
+**Root Documentation Files:**
+```
+AI_CONTEXT.md      — Session management, constitution, boot/close-out procedures
+CLAUDE.md          — Detailed project brief (identity, design, tech, rules)
+PROJECT_ROADMAP.md — 10-phase build progress tracker
+SYSTEM_LEDGER.md   — Living state memory (file ledger, current state, next actions)
+.cursorrules       — This file (universal agent rules)
+```
+
+**Frontend Structure:** Next.js 15+ App Router
+**Backend Structure:** Express 5 + MongoDB
+**See CLAUDE.md section 6 for complete folder structure.**
+
+---
+
+## Current Status
+
+**Active Phase:** See PROJECT_ROADMAP.md
+**Current State:** See SYSTEM_LEDGER.md
+**Known Issues:** See SYSTEM_LEDGER.md "Known Issues" section
+**Next Actions:** See SYSTEM_LEDGER.md "Next Actions" section
+
+---
+
+## Session Management
+
+### Full Boot (New Session)
+```
+1. Read AI_CONTEXT.md
+2. Read CLAUDE.md
+3. Read PROJECT_ROADMAP.md
+4. Read SYSTEM_LEDGER.md
+5. Report: "Phase X active. Next: [action]"
+```
+
+### Close-Out (End Session)
+```
+1. Update SYSTEM_LEDGER.md (File Ledger, Current State, Known Issues, Next Actions)
+2. Update PROJECT_ROADMAP.md if phase changed
+3. Run: npm run lint && npm run typecheck && npm run build
+4. Report changes and status
+```
+
+---
+
+## The Honesty Rules (Most Important)
+
+From CLAUDE.md section 3 — **violations are project-breaking:**
+
+1. **Never invent:** No fake clients, logos, testimonials, statistics, awards, phone numbers
+2. **Use placeholders:** `[[ADD: description]]` for unknown facts
+3. **Hide empty sections:** `if (data.length === 0) return null`
+4. **Label demos:** `isInternalBuild: true` flag with visible badge
+5. **No borrowed credibility:** Don't use company logos (Microsoft, Google, etc.) without permission
+
+**Real proof beats beautiful design. Empty is better than fake.**
+
+---
+
+## Tech Stack (Quick Reference)
+
+**Frontend:** Next.js 15+, TypeScript 5, Tailwind CSS 4, Plus Jakarta Sans
+**Backend:** Express 5, MongoDB 6+, Nodemailer
+**Package Manager:** npm (not pnpm)
+**Deployment:** Vercel (frontend), TBD (backend)
+
+**See CLAUDE.md section 5 for complete tech documentation.**
+
+---
+
+## Commands (Quality Gates)
+
+```bash
+cd frontend
+
+# Required before commit:
+npm run lint       # Must pass with 0 errors
+npm run typecheck  # Must pass with 0 errors
+npm run build      # Must complete successfully
+```
+
+---
+
+## For AI Agents
+
+**You are working on the Code Voyagers website**, an AI agents and automation studio based in Lahore, Pakistan.
+
+**Your constraints:**
+1. Follow the Honesty Rules (never fake content)
+2. Present plans before implementation (mandatory planning governance)
+3. Work within the active phase (no scope creep)
+4. Update SYSTEM_LEDGER.md after every session (living memory)
+
+**Your documentation:**
+- **AI_CONTEXT.md** — Your starting point (read first)
+- **CLAUDE.md** — Your detailed guide (359 lines of specifications)
+- **PROJECT_ROADMAP.md** — Your progress tracker (10 phases)
+- **SYSTEM_LEDGER.md** — Your memory (current state, next actions)
+
+**When in doubt:**
+- Check CLAUDE.md for the rule
+- Check SYSTEM_LEDGER.md for current state
+- Ask the user before proceeding
+
+---
+
+## Version
+
+**Format:** Universal AI Agent Rules v1.0
+**Created:** November 13, 2026
+**Compatible with:** All AI coding agents (Claude Code, Cursor, Windsurf, Copilot, Aider, etc.)
+
+---
+
+**Read AI_CONTEXT.md now if you haven't already.**

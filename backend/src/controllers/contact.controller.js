@@ -1,6 +1,8 @@
 const ContactInquiry = require('../../../database/models/ContactInquiry.model')
 const { sendContactNotification } = require('../services/mailer.service')
 
+const CONTACT_STATUSES = ['new', 'read', 'responded']
+
 exports.submitContact = async (req, res, next) => {
   try {
     const { name, email, company, serviceInterested, message } = req.body
@@ -40,18 +42,24 @@ exports.submitContact = async (req, res, next) => {
 
 exports.getContacts = async (req, res, next) => {
   try {
-    const { page = 1, limit = 20, status } = req.query
-    const query = status ? { status } : {}
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1)
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 20))
+
+    const query = {}
+    if (CONTACT_STATUSES.includes(req.query.status)) {
+      query.status = req.query.status
+    }
+
     const contacts = await ContactInquiry.find(query)
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
-      .limit(parseInt(limit))
+      .limit(limit)
     const total = await ContactInquiry.countDocuments(query)
     res.json({
       success: true,
       data: contacts,
       total,
-      page: parseInt(page),
+      page,
       pages: Math.ceil(total / limit),
     })
   } catch (error) {

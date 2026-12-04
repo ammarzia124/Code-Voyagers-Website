@@ -1,4 +1,5 @@
 const NewsletterSubscriber = require('../../../database/models/NewsletterSubscriber.model')
+const { sendNewsletterWelcome } = require('../services/mailer.service')
 
 exports.subscribe = async (req, res, next) => {
   try {
@@ -20,7 +21,12 @@ exports.subscribe = async (req, res, next) => {
       return res.status(200).json({ success: true, message: 'Successfully resubscribed!' })
     }
 
-    await NewsletterSubscriber.create({ email })
+    const subscriber = await NewsletterSubscriber.create({ email })
+
+    sendNewsletterWelcome(subscriber.email).catch((err) => {
+      console.error('Failed to send newsletter welcome email:', err.message)
+    })
+
     res.status(201).json({ success: true, message: 'Successfully subscribed!' })
   } catch (error) {
     next(error)

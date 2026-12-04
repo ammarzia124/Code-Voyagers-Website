@@ -10,26 +10,13 @@ const transporter = nodemailer.createTransport({
   },
 })
 
-const sendContactEmail = async (data) => {
-  if (!env.MAILER_USER) return
-
-  await transporter.sendMail({
-    from: env.MAILER_USER,
-    to: env.MAILER_USER,
-    replyTo: data.email,
-    subject: `New Contact: ${data.subject}`,
-    html: `
-      <h2>New Contact Form Submission</h2>
-      <p><strong>Name:</strong> ${data.name}</p>
-      <p><strong>Email:</strong> ${data.email}</p>
-      ${data.phone ? `<p><strong>Phone:</strong> ${data.phone}</p>` : ''}
-      <p><strong>Service:</strong> ${data.service}</p>
-      <p><strong>Subject:</strong> ${data.subject}</p>
-      <p><strong>Message:</strong></p>
-      <p>${data.message}</p>
-    `,
-  })
-}
+const escapeHtml = (value) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 
 const sendNewsletterWelcome = async (email) => {
   if (!env.MAILER_USER) return
@@ -55,14 +42,14 @@ const sendContactNotification = async (inquiry) => {
     subject: `New Contact: ${inquiry.name} — ${inquiry.serviceInterested}`,
     html: `
       <h2>New Contact Form Submission</h2>
-      <p><strong>Name:</strong> ${inquiry.name}</p>
-      <p><strong>Email:</strong> ${inquiry.email}</p>
-      ${inquiry.company ? `<p><strong>Company:</strong> ${inquiry.company}</p>` : ''}
-      <p><strong>Service:</strong> ${inquiry.serviceInterested}</p>
+      <p><strong>Name:</strong> ${escapeHtml(inquiry.name)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(inquiry.email)}</p>
+      ${inquiry.company ? `<p><strong>Company:</strong> ${escapeHtml(inquiry.company)}</p>` : ''}
+      <p><strong>Service:</strong> ${escapeHtml(inquiry.serviceInterested)}</p>
       <p><strong>Message:</strong></p>
-      <p>${inquiry.message}</p>
+      <p>${escapeHtml(inquiry.message)}</p>
     `,
   })
 }
 
-module.exports = { sendContactEmail, sendContactNotification, sendNewsletterWelcome }
+module.exports = { sendContactNotification, sendNewsletterWelcome }

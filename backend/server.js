@@ -17,12 +17,20 @@ const serviceRoutes = require('./src/routes/service.routes')
 
 const app = express()
 
+if (env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1)
+}
+
 app.use(helmet())
 app.use(compression())
 app.use(cors(corsOptions))
 app.use(morgan('dev'))
-app.use(express.json({ limit: '10mb' }))
+app.use(express.json({ limit: '100kb' }))
 app.use(express.urlencoded({ extended: true }))
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() })
+})
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -35,8 +43,8 @@ app.use('/api/contact', contactRoutes)
 app.use('/api/newsletter', newsletterRoutes)
 app.use('/api/services', serviceRoutes)
 
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() })
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: 'Not found' })
 })
 
 app.use(errorHandler)

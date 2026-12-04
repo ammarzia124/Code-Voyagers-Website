@@ -1,0 +1,10 @@
+{
+  "name": "code-voyagers-database",
+  "version": "1.0.0",
+  "description": "Database models for Code Voyagers",
+  "main": "connection.js",
+  "type": "commonjs",
+  "dependencies": {
+    "mongoose": "^9.9.4"
+  }
+}

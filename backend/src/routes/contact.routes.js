@@ -1,6 +1,7 @@
 const express = require('express')
 const router = express.Router()
 const contactLimiter = require('../middleware/rateLimiter')
+const requireAdmin = require('../middleware/auth')
 const {
   submitContact,
   getContacts,
@@ -9,8 +10,8 @@ const {
 } = require('../controllers/contact.controller')
 
 router.post('/', contactLimiter, submitContact)
-router.get('/', getContacts)
-router.put('/:id/read', markAsRead)
-router.delete('/:id', deleteContact)
+router.get('/', requireAdmin, getContacts)
+router.put('/:id/read', requireAdmin, markAsRead)
+router.delete('/:id', requireAdmin, deleteContact)
 
 module.exports = router
